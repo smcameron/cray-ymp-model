@@ -86,3 +86,9 @@ make clean              # Remove generated cray_ymp_*.stl files
   - `roof` prints **upside down** (`flip_roof_for_print = true`, `19.25 mm` tall) with the flat crown top on the build plate and the locating lip pointing up—ideal for printing in black/charcoal filament for an authentic two-tone Cray Y-MP look.
   - `base_plate` prints flat (`3.0 mm` tall).
 - Recommended settings: `0.2 mm` layer height, `3` perimeters, `15%` infill.
+
+## LICENSE
+
+Since this is 100% vibe coded by Gemini 4 Neon/Hydrogen, it is ineligible for copyright and is
+therefore in the public domain.  See LICENSE.
+
