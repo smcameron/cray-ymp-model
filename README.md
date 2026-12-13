@@ -75,7 +75,23 @@ make view-assembly      # Open assembled Y-MP + IOS-2 + Pi ghost in OpenSCAD
 make view-layout        # Open all print-ready parts side by side on Z = 0
 make view-exploded      # Open exploded assembly view in OpenSCAD
 make view-cutaway       # Open cutaway view in OpenSCAD
-make clean              # Remove generated cray_ymp_*.stl files
+make nameplate          # Build cray_zmp3_nameplate.stl
+make view-nameplate     # Open CRAY Z-MP3 nameplate in OpenSCAD
+make clean              # Remove generated STL files
+```
+
+## CRAY Z-MP3 Display Platform Nameplate (`cray_zmp3_nameplate.scad`)
+
+A standalone parametric badge (`120.0 × 22.0 × 3.4 mm` by default) designed to mount on the front edge of a display platform for the Cray Y-MP model:
+
+- **Custom Cray / Eurostile Bold Extended Typeface**: Built-in `cray_eurostile` squircle glyph engine with wide, vertically-squashed proportions (no external fonts required), plus an optional `font_mode = "system"` fallback.
+- **Classic Badge Styling**: Dark beveled backing plate (`base_thickness = 2.4 mm`, `edge_bevel = 0.6 mm`) with a matching thin raised border and `"CRAY Z-MP3"` lettering (`relief_height = 1.0 mm`).
+- **Easy 2-Color Printing**: Prints flat face-up without supports; schedule a single-extruder filament swap (e.g., black base to silver/white lettering and border) at `Z = 2.4 mm` (or export `part = "base_only"` and `part = "relief_only"` for multi-material printers).
+- **Key Parameters**: `label_text`, `plate_width`, `plate_height`, `text_height`, `char_stretch`, `include_border`, `mounting_holes`, `scale`.
+- **Build & Preview**: `make nameplate` / `make view-nameplate`, or directly via OpenSCAD:
+
+```bash
+openscad -o cray_zmp3_nameplate.stl cray_zmp3_nameplate.scad
 ```
 
 ## 3D Printing Notes
